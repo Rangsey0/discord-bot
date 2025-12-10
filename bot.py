@@ -1,0 +1,70 @@
+import os
+import random
+import discord
+from discord.ext import commands
+from dotenv import load_dotenv
+
+# -----------------------------
+# Discord Bot Configuration
+# -----------------------------
+intents = discord.Intents.default()
+intents.message_content = True
+
+bot = commands.Bot(command_prefix="!", intents=intents)
+
+# -----------------------------
+# Quote List
+# -----------------------------
+quotes = [
+    "Believe you can and you're halfway there.",
+    "You miss 100% of the shots you don't take.",
+    "Do something today that your future self will thank you for.",
+    "Stay hungry, stay foolish.",
+    "The harder you work, the luckier you get.",
+    "The truth was, what caused people to lose out had nothing to do with timing, but rather, their own hesitation.",
+    "Those who were seen dancing were thought to be insane by those who could not hear the music.",
+    "Preoccupied with a single leaf… you won’t see the tree. Preoccupied with a single tree… you’ll miss the entire forest."
+]
+
+# -----------------------------
+# Events
+# -----------------------------
+@bot.event
+async def on_ready():
+    print(f"✅ Logged in as {bot.user} (ID: {bot.user.id})")
+    print("Bot is up and running!")
+
+
+# -----------------------------
+# Commands
+# -----------------------------
+@bot.command()
+async def quote(ctx):
+    """Send a random motivational quote."""
+    await ctx.send(random.choice(quotes))
+
+
+@bot.command()
+async def ping(ctx):
+    """Check bot latency."""
+    await ctx.send(f"Pong! 🏓 Latency: {round(bot.latency * 1000)}ms")
+
+
+@bot.command()
+async def roll(ctx, sides: int = 6):
+    """Roll a dice. Default is 6 sides."""
+    result = random.randint(1, sides)
+    await ctx.send(f"🎲 You rolled a **{result}** out of **{sides}**!")
+
+
+# -----------------------------
+# Run Bot Safely
+# -----------------------------
+# BOT TOKEN must be stored in an environment variable named DISCORD_TOKEN
+load_dotenv()
+token = os.getenv("DISCORD_TOKEN")
+
+if not token:
+    raise ValueError("❌ ERROR: DISCORD_TOKEN environment variable not set.")
+
+bot.run(token)
