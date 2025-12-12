@@ -95,6 +95,45 @@ async def userinfo(ctx, member: discord.Member = None):
     await ctx.send(embed=embed)
 
 
+@bot.command()
+async def serverstats(ctx):
+    """Show statistics about the server."""
+    guild = ctx.guild
+
+    embed = discord.Embed(
+        title=f"📊 Server Statistics — {guild.name}",
+        color=discord.Color.green()
+    )
+    embed.set_thumbnail(url=guild.icon.url if guild.icon else None)
+
+    # Member counts
+    total_members = guild.member_count
+    online_members = sum(1 for m in guild.members if m.status != discord.Status.offline)
+
+    # Channels
+    text_channels = len(guild.text_channels)
+    voice_channels = len(guild.voice_channels)
+    category_count = len(guild.categories)
+
+    # Roles
+    roles = len(guild.roles)
+
+    # Server creation date
+    created_at = guild.created_at.strftime("%Y-%m-%d %H:%M:%S")
+
+    embed.add_field(name="👥 Total Members", value=total_members, inline=True)
+    embed.add_field(name="🟢 Online Members", value=online_members, inline=True)
+    embed.add_field(name="📝 Text Channels", value=text_channels, inline=True)
+    embed.add_field(name="🔊 Voice Channels", value=voice_channels, inline=True)
+    embed.add_field(name="📂 Categories", value=category_count, inline=True)
+    embed.add_field(name="🎭 Roles", value=roles, inline=True)
+    embed.add_field(name="📅 Created On", value=created_at, inline=False)
+
+    embed.set_footer(text=f"Requested by {ctx.author}")
+
+    await ctx.send(embed=embed)
+
+
 # -----------------------------
 # Run Bot Safely
 # -----------------------------
