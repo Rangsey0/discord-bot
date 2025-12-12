@@ -57,6 +57,44 @@ async def roll(ctx, sides: int = 6):
     await ctx.send(f"🎲 You rolled a **{result}** out of **{sides}**!")
 
 
+@bot.command()
+async def userinfo(ctx, member: discord.Member = None):
+    """Show information about a user."""
+    member = member or ctx.author  # If no user mentioned, use command author
+
+    embed = discord.Embed(
+        title=f"User Info - {member}",
+        color=discord.Color.blue()
+    )
+    embed.set_thumbnail(url=member.avatar.url if member.avatar else member.default_avatar.url)
+
+    embed.add_field(name="Username", value=member.name, inline=True)
+    embed.add_field(name="User ID", value=member.id, inline=True)
+    embed.add_field(name="Display Name", value=member.display_name, inline=True)
+
+    embed.add_field(
+        name="Account Created",
+        value=member.created_at.strftime("%Y-%m-%d %H:%M:%S"),
+        inline=False
+    )
+    embed.add_field(
+        name="Joined Server",
+        value=member.joined_at.strftime("%Y-%m-%d %H:%M:%S") if member.joined_at else "Unknown",
+        inline=False
+    )
+
+    roles = [role.mention for role in member.roles if role.name != "@everyone"]
+    embed.add_field(
+        name=f"Roles ({len(roles)})",
+        value=", ".join(roles) if roles else "No Roles",
+        inline=False
+    )
+
+    embed.set_footer(text=f"Requested by {ctx.author}")
+
+    await ctx.send(embed=embed)
+
+
 # -----------------------------
 # Run Bot Safely
 # -----------------------------
