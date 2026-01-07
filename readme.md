@@ -38,5 +38,3 @@ This project was created to practice backend logic, APIs, and event-driven progr
 ---
 
 ## More features will be added
-
----
